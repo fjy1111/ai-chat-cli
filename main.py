@@ -1,6 +1,6 @@
 import json
 import requests
-from config import OLLAMA_URL,MODEL_NAME,REQUEST_TIMEOUT,SYSTEM_PROMPT,AUTO_SAVE
+from config import OLLAMA_URL,MODEL_NAME,REQUEST_TIMEOUT,SYSTEM_PROMPT,AUTO_SAVE,APP_VERSION
 from requests.exceptions import ConnectionError,Timeout,RequestException
 from history import save_chat_history,load_chat_history,print_current_history,save_chat_history_snapshot
 from logger_config import get_logger
@@ -74,6 +74,7 @@ def print_help():
     print("/history  查看当前对话历史")
     print("/exit     保存并退出程序")
     print("/snapshot  按时间保存一份聊天记录快照")
+    print("/version   查看项目版本信息")
     print("-" * 50)
 
 def main():
@@ -113,11 +114,18 @@ def main():
         if user_input=="/history":
             print_current_history(messages)
             continue
+        if user_input == "/version":
+            print(f"项目名称：AI Chat CLI")
+            print(f"当前版本：{APP_VERSION}")
+            print(f"当前模型：{MODEL_NAME}")
+            print(f"Ollama 地址：{OLLAMA_URL}")
+            continue
         if user_input == "exit":
             save_chat_history(messages)
             logger.info("程序退出")
             print("程序已退出")
             break
+
         messages.append({
             "role":"user",
             "content":user_input

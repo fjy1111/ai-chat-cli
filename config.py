@@ -3,6 +3,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 BASE_DIR =Path(__file__).resolve().parent
 ENV_PATH = BASE_DIR / "env"
+APP_VERSION=os.getenv("APP_VERSION","0.1.0")
 load_dotenv(dotenv_path=ENV_PATH,encoding="utf-8")
 def get_bool_env(name,default=False):
     value=os.getenv(name)
